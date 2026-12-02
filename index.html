@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- ピンチ拡大は許可する（user-scalable=no / maximum-scale は入れない）。ダブルタップ拡大は CSS の touch-action で防ぐ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101a30" />
+    <meta name="app-id" content="nks006-shift-award" />
+    <meta name="description" content="NK-S006『SHIFT AWARD 2026 応援歌』デジタルシングルCD" />
+    <meta name="color-scheme" content="dark only" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- iPhone のホーム画面アプリ: ステータスバーは不透明にする（black-translucent だと上端の内容がぼやける） -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="SHIFT AWARD 2026 応援歌 ― デジタルシングルCD" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <title>SHIFT AWARD 2026 応援歌 ― デジタルシングルCD</title>
+    <script type="module" crossorigin src="./assets/index-Bkmm0XsK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bhz50Ys2.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <!-- 表ジャケット -->
+    <section id="view-cover" class="view on">
+      <div class="flip" id="flip"><div class="flip-inner">
+        <div class="face front"><img id="cover-img" src="./assets/jacket-D-gfzAfK.jpg" alt="アルバムジャケット"><div class="case"></div></div>
+        <div class="face back"><img src="./assets/back-BPLNfs2l.jpg" alt=""><div class="bc-list" id="tracklist2"></div><div class="case"></div></div>
+        <div class="edge edge-l"></div>
+        <div class="edge edge-r"></div>
+      </div></div>
+      <div class="cover-actions">
+        <div class="abtn"><button class="icon-btn" id="btn-open-tracks" aria-label="曲目"><svg viewBox="0 0 24 24"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg></button><span>曲目</span></div>
+        <div class="abtn"><button class="icon-btn main" id="btn-play-all" aria-label="全曲再生"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><span>再生</span></div>
+        <div class="abtn"><button class="icon-btn" id="btn-open-game" aria-label="リズムゲームで遊ぶ"><svg viewBox="0 0 24 24"><path d="M21.58 16.09l-1.09-7.66C20.21 6.46 18.52 5 16.53 5H7.47C5.48 5 3.79 6.46 3.51 8.43l-1.09 7.66C2.15 18.13 3.73 20 5.67 20c.71 0 1.39-.28 1.89-.78L9 17.5h6l1.44 1.72c.5.5 1.18.78 1.89.78 1.94 0 3.52-1.87 3.25-3.91zM11 11H9v2H8v-2H6v-1h2V8h1v2h2v1zm4-1c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm2 3c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg></button><span>遊ぶ</span></div>
+        <div class="abtn"><button class="icon-btn" id="btn-open-booklet" aria-label="ブックレット"><svg viewBox="0 0 24 24"><path d="M12 6.2C10.2 4.7 7.8 4.2 4 4.2v13.6c3.8 0 6.2.5 8 2 1.8-1.5 4.2-2 8-2V4.2c-3.8 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg></button><span>ブックレット</span></div>
+      </div>
+      <button id="install-open-cover" type="button" class="link cover-install">📲 アプリとしてインストールする方法</button>
+    </section>
+
+    <!-- 裏ジャケット -->
+    <section id="view-tracks" class="view">
+      <div class="bar book-bar"><button class="bhome" data-go="cover" aria-label="ジャケットへ戻る"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button><span class="ttl">曲目</span><span class="pg"></span></div>
+      <div class="backcover">
+        <div class="bc-art"><img src="./assets/back-BPLNfs2l.jpg" alt=""><div class="bc-list" id="tracklist"></div></div>
+        <p class="bc-foot" id="bc-foot"></p>
+      </div>
+    </section>
+
+    <!-- ブックレット -->
+    <section id="view-booklet" class="view">
+      <div class="bar book-bar"><button class="bhome" data-go="cover" aria-label="トップに戻る"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button><span class="ttl" id="book-ttl">ブックレット</span><span class="pg" id="pg-ind"></span></div>
+      <div class="book-stage"><article class="page" id="book-page"></article></div>
+      <!-- バージョン表示は、カバー画面を汚さないよう奥付のあるブックレットの末尾に置く（CLAUDE.md の方針参照）。インストール入口はトップ画面のみ -->
+      <div class="book-foot">
+        <p class="muted version" id="version-line">デジタルシングルCD v<span id="version"></span> ／ エンジン v<span id="engine-version"></span></p>
+      </div>
+    </section>
+
+    <!-- 再生画面 -->
+    <section id="view-player" class="view">
+      <div class="player-main">
+        <div class="disc-wrap" id="disc-wrap"><img id="p-img" src="" alt=""></div>
+        <div class="p-title" id="p-title"></div>
+        <div class="controls">
+          <div class="seek"><span id="t-cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="t-dur">0:00</span></div>
+          <div class="ctl-row">
+            <div class="abtn"><button class="icon-btn" id="btn-home" aria-label="トップに戻る"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button><span>トップ</span></div>
+            <div class="abtn"><button class="icon-btn" id="btn-prev" aria-label="前の曲"><svg viewBox="0 0 24 24"><path d="M7 5v14"/><path d="M19 5l-9 7 9 7z" fill="currentColor" stroke="none"/></svg></button><span>前</span></div>
+            <div class="abtn"><button class="icon-btn" id="btn-play" aria-label="再生／一時停止"><svg viewBox="0 0 24 24"><path id="play-ic" d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></button><span id="play-lb">再生</span></div>
+            <div class="abtn"><button class="icon-btn" id="btn-next" aria-label="次の曲"><svg viewBox="0 0 24 24"><path d="M17 5v14"/><path d="M5 5l9 7-9 7z" fill="currentColor" stroke="none"/></svg></button><span>次</span></div>
+            <div class="abtn"><button class="icon-btn" id="btn-repeat" aria-label="リピート: 全曲"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span class="rep-one" hidden>1</span></button><span id="repeat-lb">全曲リピート</span></div>
+          </div>
+        </div>
+        <div class="lyrics-wrap">
+          <div class="lyrics-box" id="lyrics-box"></div>
+          <div class="lyrics-bar"><div class="lyrics-thumb" id="lyrics-thumb"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-game" class="view">
+      <div class="menu-bg" id="menu-bg" aria-hidden="true"></div>
+      <div class="game-main">
+        <!-- メニュー画面 -->
+        <div id="menu-screen">
+          <header class="brand">
+            <div class="brand-top">
+              <p class="brand-en" aria-hidden="true">RHYTHM GAME</p>
+            </div>
+            <h1><b>リズムゲーム</b></h1>
+          </header>
+
+          <!-- 曲選択はジャケット主役のカルーセル（左右スワイプ／スクロールで切り替え）。
+               スライドは src/game/game-main.ts が曲データから組み立てる -->
+          <section class="carousel" aria-label="曲を選ぶ">
+            <div id="carousel-viewport" class="carousel-viewport">
+              <div id="carousel-track" class="carousel-track"></div>
+            </div>
+            <button id="carousel-prev" type="button" class="carousel-nav carousel-prev" aria-label="前の曲">‹</button>
+            <button id="carousel-next" type="button" class="carousel-nav carousel-next" aria-label="次の曲">›</button>
+            <div id="carousel-dots" class="carousel-dots" role="group" aria-label="曲の位置"></div>
+          </section>
+
+          <!-- ベストスコアは難易度の上に専用の領域で出す（グラス・スコアカード：左にスコア＋ノーツ数＋FC印、右に円形ランクメダル） -->
+          <div class="best-panel" id="best-panel">
+            <div class="best-meta">
+              <div class="best-head">
+                <p class="best-label" id="menu-best-label">ベストスコア</p>
+                <span class="best-notes" id="menu-best-notes"></span>
+                <span class="best-fc" id="menu-best-fc" hidden>FC</span>
+              </div>
+              <p class="best-score empty" id="menu-best">0</p>
+            </div>
+            <span class="best-rank none" id="menu-best-rank">—</span>
+          </div>
+
+          <div class="row diff-row" id="diff-row" role="group" aria-label="難易度">
+            <button type="button" class="opt" data-diff="easy" aria-pressed="true"><span class="diff-label">かんたん</span><span class="diff-badge" aria-hidden="true" hidden></span></button>
+            <button type="button" class="opt" data-diff="normal" aria-pressed="false"><span class="diff-label">ふつう</span><span class="diff-badge" aria-hidden="true" hidden></span></button>
+            <button type="button" class="opt" data-diff="hard" aria-pressed="false"><span class="diff-label">むずかしい</span><span class="diff-badge" aria-hidden="true" hidden></span></button>
+          </div>
+
+          <button id="start-button" type="button" class="primary go"><span class="go-icon" aria-hidden="true">▶</span>スタート</button>
+          <p id="start-status" class="muted" role="status"></p>
+
+          <footer class="menu-footer">
+            <button type="button" class="settings-open game-back" data-go="cover">戻る</button>
+            <button id="menu-mode-toggle" type="button" class="mode-switch" aria-pressed="false" aria-label="演奏サイズ切替（ショート／フル）">
+              <span class="mode-opt mode-short">ショート</span>
+              <span class="mode-opt mode-full">フル</span>
+            </button>
+            <button id="settings-open" type="button" class="settings-open" aria-haspopup="dialog" aria-controls="settings-dialog">設定</button>
+          </footer>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" hidden>
+          <canvas id="game-canvas"></canvas>
+          <!-- 歌詞（3行: 前／今／次）。タップは透過させる -->
+          <div id="lyrics" class="lyrics" aria-hidden="true">
+            <p class="lyric-line lyric-prev" id="lyric-prev"></p>
+            <p class="lyric-line lyric-current" id="lyric-current"></p>
+            <p class="lyric-line lyric-next" id="lyric-next"></p>
+          </div>
+          <!-- ノーツ専用キャンバス: 歌詞より手前に音符を出すため、本体キャンバスから
+               ノーツとヒット演出だけを分離して歌詞の上に重ねる（オーナー指示 2026-11-20）。
+               タップは透過させ、本体キャンバス側の判定に委ねる -->
+          <canvas id="notes-canvas" aria-hidden="true"></canvas>
+          <!-- コンボの節目で登場するコンボ演出のセリフ（NK-S003 では素材スロットが空のため出ない） -->
+          <div id="combo-pop" class="combo-pop" hidden aria-hidden="true">
+            <p class="combo-bubble" id="combo-line"></p>
+            <p class="combo-count"><span id="combo-num">30</span> COMBO</p>
+          </div>
+          <!-- 結果は別画面にせず、終わった演奏画面の上にカードを重ねて出す（オーナー指示 2026-11-20）。
+               フルコンボの締め演出も別に出さず、このカードの中の印に統合した（同日指示） -->
+          <section id="result-screen" class="card result" hidden aria-live="polite">
+            <!-- グラス・リザルトカード（メニューの案Aと世界観を揃える。2026-11-30）:
+                 上に円形ランクメダルと達成バッジ、中央に大きなスコア、4判定のグリッド、
+                 精度・最大コンボ・FAST/LATE の行、偏りがあればオフセット調整のヒント -->
+            <div class="result-hero">
+              <p id="result-gameover" class="gameover-badge" hidden>GAME OVER</p>
+              <p class="rank" id="result-rank">S</p>
+              <div class="result-badges">
+                <p id="result-autoplay" class="autoplay-badge" hidden>オートプレイ</p>
+                <p id="result-fullcombo" class="fullcombo-badge" hidden>FULL COMBO!</p>
+                <p id="result-newrecord" class="newrecord-badge" hidden>ハイスコア更新！</p>
+              </div>
+            </div>
+            <p id="result-song" class="result-song"></p>
+            <div class="result-score-block">
+              <p class="result-score-label">SCORE</p>
+              <p class="result-score-value" id="result-score"></p>
+              <p class="result-best-line">ベスト <span id="result-best"></span></p>
+            </div>
+            <div class="judge-grid" id="result-counts" role="group" aria-label="判定の内訳">
+              <div class="judge-cell perfect"><span class="judge-name">PERFECT</span><span class="judge-num" id="result-perfect">0</span></div>
+              <div class="judge-cell great"><span class="judge-name">GREAT</span><span class="judge-num" id="result-great">0</span></div>
+              <div class="judge-cell good"><span class="judge-name">GOOD</span><span class="judge-num" id="result-good">0</span></div>
+              <div class="judge-cell miss"><span class="judge-name">MISS</span><span class="judge-num" id="result-miss">0</span></div>
+            </div>
+            <div class="result-stats">
+              <div class="stat"><span class="stat-name">精度</span><span class="stat-val"><span id="result-accuracy"></span>%</span></div>
+              <div class="stat"><span class="stat-name">最大コンボ</span><span class="stat-val" id="result-combo"></span></div>
+              <div class="stat timing"><span class="stat-name">FAST / LATE</span><span class="stat-val"><span class="fast" id="result-fast">0</span> / <span class="late" id="result-late">0</span></span></div>
+            </div>
+            <div id="result-hint" class="result-hint" hidden>
+              <p id="result-hint-text" class="result-hint-text"></p>
+              <button id="result-hint-apply" type="button" class="result-hint-btn"></button>
+            </div>
+            <div class="row result-actions">
+              <button id="again-button" type="button" class="opt">もう一度</button>
+              <button id="next-button" type="button" class="opt">次の曲</button>
+              <button id="back-button" type="button" class="opt">メニューへ</button>
+            </div>
+          </section>
+          <!-- 中断の確認カード（演奏を凍結して出す。NK-001 v1.2.7 で標準化。2026-11-30 にリザルトと同じグラス調へ） -->
+          <section id="pause-screen" class="card result pause" hidden aria-live="polite">
+            <p class="pause-icon" aria-hidden="true">❚❚</p>
+            <p class="pause-title">演奏を中断しますか？</p>
+            <p class="pause-note">スコアは記録されません</p>
+            <div class="row">
+              <button id="pause-resume-button" type="button" class="opt resume">つづける</button>
+              <button id="pause-retry-button" type="button" class="opt">はじめからやりなおす</button>
+              <button id="pause-abort-button" type="button" class="opt danger">メニューに戻る</button>
+            </div>
+          </section>
+          <p id="game-live" class="sr-only" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- 設定（メニュー下部の設定ボタンから開く） -->
+      <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+        <div class="dialog-head">
+          <h2 id="settings-title">設定</h2>
+          <button id="settings-close" type="button" class="dialog-close" aria-label="設定を閉じる">✕</button>
+        </div>
+
+        <h3 class="sub-title">遊び方</h3>
+        <p class="note">ノーツが下の枠に重なったらタップ。長い帯は終わるまで押しっぱなし（パソコンは D / F / J / K）。矢印の形のノーツは、指をはじくフリック（上・斜め・横）で取ります（パソコンは通常のキー押しで取れます）。演奏は左上のボタンで中断できます。</p>
+
+        <h3 class="sub-title">タイミング調整（オフセット）</h3>
+        <div class="offset-row">
+          <button type="button" id="offset-minus" aria-label="オフセットを10ms減らす">−</button>
+          <span id="offset-value" aria-live="polite">0ms</span>
+          <button type="button" id="offset-plus" aria-label="オフセットを10ms増やす">＋</button>
+        </div>
+        <p class="note">ノーツが遅れて感じる → ＋ ／ 早く感じる → −。Bluetoothイヤホンのときは ＋ が目安です。</p>
+        <button id="latency-open" type="button" class="dialog-close-wide" aria-haspopup="dialog" aria-controls="latency-dialog">遅延チェック</button>
+        <p class="note">拍の音と光に合わせてタップすると、タイミングのずれを測ってオフセットに反映できます。</p>
+
+        <h3 class="sub-title">音符の速度</h3>
+        <div class="offset-row">
+          <button type="button" id="speed-minus" aria-label="音符の速度を下げる">−</button>
+          <span id="speed-value" aria-live="polite">×1.0</span>
+          <button type="button" id="speed-plus" aria-label="音符の速度を上げる">＋</button>
+        </div>
+        <p class="note">ノーツが落ちる速さです。×1.0 がいままでの速さで、数字が大きいほど速く落ちます（×0.8〜×2.0、0.1刻み）。</p>
+
+        <div class="toggle-row">
+          <span>振動</span>
+          <button id="vibrate-button" type="button" class="toggle" aria-label="振動" aria-pressed="true"><span class="toggle-state">オン</span></button>
+        </div>
+        <p class="note">振動は、対応している端末（Android など）だけで働きます。</p>
+
+        <!-- 確認用の自動演奏は、バージョン表示の5回タップで出るパネル側に移した（オーナー指示 2026-11-20） -->
+      </dialog>
+
+      <!-- 遅延チェック（設定モーダルから開く。拍に合わせてタップし、ずれを測ってオフセットに反映する） -->
+      <dialog id="latency-dialog" class="settings-dialog latency-dialog" aria-labelledby="latency-title">
+        <div class="dialog-head">
+          <h2 id="latency-title">遅延チェック</h2>
+          <button id="latency-close" type="button" class="dialog-close" aria-label="遅延チェックを閉じる">✕</button>
+        </div>
+        <p class="note">拍の音に合わせてタップしてください。6回タップすると、ずれを測って自動でオフセットに反映します。</p>
+        <div id="latency-flash" class="latency-flash" aria-hidden="true"></div>
+        <p id="latency-status" class="latency-status" aria-live="polite">タップ 0 / 6</p>
+        <button id="latency-tap" type="button" class="latency-tap" disabled>タップ</button>
+        <div id="latency-result" class="latency-result" hidden>
+          <p class="latency-result-text"><strong id="latency-mean">+0ms</strong> に合わせました</p>
+        </div>
+      </dialog>
+    </section>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <!-- インストール方法（ブックレット末尾の入口から開く） -->
+    <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title">
+      <h2 id="install-title">ホーム画面に追加して使う</h2>
+      <p class="muted">インストールすると、ホーム画面から開けて、オフラインでも使えます。</p>
+      <button id="install-now" type="button" class="primary" hidden>今すぐインストール</button>
+
+      <details data-platform="ios">
+        <summary>iPhone / iPad</summary>
+        <ol>
+          <li><strong>Safari</strong> でこのページを開く</li>
+          <li>共有ボタン(□から↑が出ているマーク)をタップ</li>
+          <li>「<strong>ホーム画面に追加</strong>」を選ぶ</li>
+          <li>右上の「追加」をタップ</li>
+        </ol>
+      </details>
+      <details data-platform="android">
+        <summary>Android</summary>
+        <ol>
+          <li><strong>Chrome</strong> でこのページを開く</li>
+          <li>右上のメニュー(⋮)をタップ</li>
+          <li>「<strong>アプリをインストール</strong>」または「ホーム画面に追加」を選ぶ</li>
+          <li>「インストール」をタップ</li>
+        </ol>
+      </details>
+      <details data-platform="pc">
+        <summary>パソコン(Chrome / Edge)</summary>
+        <ol>
+          <li>アドレスバーの右端にあるインストールのマークをクリック</li>
+          <li>「<strong>インストール</strong>」を選ぶ</li>
+        </ol>
+      </details>
+
+      <button type="button" data-close>とじる</button>
+    </dialog>
+
+    <!-- デバッグモードのときだけ出る操作（src/debug.ts。バージョンの表示を続けて 5 回タップで切り替え） -->
+    <div id="debug-panel" class="debug-panel" hidden></div>
+
+    <!-- 初回に全音源を一括ダウンロードしている間の表示（src/download.ts） -->
+  <div id="dl-banner" class="banner dl-banner" role="status" hidden>
+    <span id="dl-label">ダウンロード中…</span>
+  </div>
+
+  <!-- 新しい版があるときに出る。「更新」で切り替わる。「あとで」で閉じる（次に開いたとき、また出る） -->
+    <div id="update-banner" class="banner" role="status" hidden>
+      <span>更新があります</span>
+      <div class="banner__actions">
+        <button id="update-later" type="button">あとで</button>
+        <button id="update-button" type="button" class="primary">更新</button>
+      </div>
+    </div>
+
+    <!-- 起動できなかったときの復旧（main.ts が読み込めなくても動く、別のふつうのスクリプト） -->
+    <div id="boot-error" class="banner boot-error" hidden>
+      <span>うまく読み込めませんでした。<small>記録は消えません</small></span>
+      <button id="boot-repair" type="button" class="primary">なおす</button>
+    </div>
+
+    <script src="boot.js"></script>
+  </body>
+</html>
